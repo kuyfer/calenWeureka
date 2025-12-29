@@ -1,0 +1,29 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+
+            - id: Discovery-service
+              uri: http://localhost:8761
+              predicates:
+                - Path=/discovery/**
+              filters:
+                - StripPrefix=1
+
+
+            - id: calendar
+              uri: http://localhost:8080
+              predicates:
+                - Path=/calendar/**
+              filters:
+                - StripPrefix=1
+
+            - id: calendar
+              uri: http://localhost:8081
+              predicates:
+                - Path=/calendar/**
+              filters:
+                - StripPrefix=1
+
